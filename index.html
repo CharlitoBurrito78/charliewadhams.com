@@ -192,6 +192,42 @@
   }
   .video-wrap iframe{ width:100%; height:100%; display:block; border:0; }
 
+  /* RELEASES */
+  .sub-eyebrow{ display:block; }
+  .release-group{ margin-bottom:3rem; }
+  .release-group:last-child{ margin-bottom:0; }
+  .release-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+    gap:1.4rem 1rem;
+  }
+  .release-item{
+    text-decoration:none;
+    color:var(--paper);
+    display:flex;
+    flex-direction:column;
+  }
+  .release-item img{
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    display:block;
+    border:3px solid var(--ink);
+    margin-bottom:0.6rem;
+    background:#000;
+  }
+  .release-item:hover img{ outline:3px solid var(--paper); outline-offset:-6px; }
+  .release-title{
+    font-family:"Archivo Black", sans-serif;
+    font-size:0.85rem;
+    line-height:1.25;
+  }
+  .release-year{
+    font-size:0.8rem;
+    color:rgba(245,241,232,0.75);
+    margin-top:0.15rem;
+  }
+
   /* FOOTER / LINKS */
   footer{
     padding:3rem 0;
@@ -222,6 +258,7 @@
     <a class="wordmark" href="#top">CHARLIE WADHAMS</a>
     <nav class="links">
       <a href="#shows">UPCOMING SHOWS</a>
+      <a href="#releases">RELEASES</a>
       <a href="#about">ABOUT</a>
     </nav>
   </div>
@@ -236,6 +273,95 @@
     <h2 class="section-title">UPCOMING<br>SHOWS</h2>
     <div class="shows-empty">
       NO UPCOMING SHOWS AT THIS TIME &mdash; CHECK BACK SOON
+    </div>
+  </div>
+</section>
+
+<section id="releases">
+  <div class="wrap">
+    <h2 class="section-title">RELEASES</h2>
+
+    <div class="release-group">
+      <span class="sub-eyebrow">FULL-LENGTH ALBUMS</span>
+      <div class="release-grid">
+        <a class="release-item" href="https://open.spotify.com/album/0jxncptcudUcdAjEXZlDqV" target="_blank" rel="noopener">
+          <img src="https://i.scdn.co/image/ab67616d0000e1a30977946757bcd3f637cc57ad" alt="Free Up Your Schedule album cover">
+          <span class="release-title">Free Up Your Schedule</span>
+          <span class="release-year">2007</span>
+        </a>
+        <a class="release-item" href="https://open.spotify.com/album/4yj27vJcJhq2PjcsZb4JkU" target="_blank" rel="noopener">
+          <img src="https://i.scdn.co/image/ab67616d0000e1a36885c536024694cd82a114aa" alt="Out at the Bar album cover">
+          <span class="release-title">Out at the Bar</span>
+          <span class="release-year">2014</span>
+        </a>
+        <a class="release-item" href="https://open.spotify.com/album/1147DDyx22gttznA3xQlhf" target="_blank" rel="noopener">
+          <img src="https://i.scdn.co/image/ab67616d0000e1a3e44098dc0b1313efb64f6833" alt="Undying Light album cover">
+          <span class="release-title">Undying Light</span>
+          <span class="release-year">2016</span>
+        </a>
+        <a class="release-item" href="https://open.spotify.com/album/1BQLqj8ZJatoKNhnaNSHkr" target="_blank" rel="noopener">
+          <img src="https://i.scdn.co/image/ab67616d0000e1a317199322f7a0e699a40f4c99" alt="Crystal Ball album cover">
+          <span class="release-title">Crystal Ball</span>
+          <span class="release-year">2020</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="release-group">
+      <span class="sub-eyebrow">EPs</span>
+      <div class="release-grid">
+        <a class="release-item" href="https://open.spotify.com/album/2sWy0HzJ1r2lTunhzAync9" target="_blank" rel="noopener">
+          <img src="https://i.scdn.co/image/ab67616d0000e1a370a0378b2d14bc08438d46a2" alt="In a Goldmine EP cover">
+          <span class="release-title">In a Goldmine</span>
+          <span class="release-year">2008</span>
+        </a>
+        <a class="release-item" href="https://open.spotify.com/album/6kGg9eu0nEzaaweQei5TRf" target="_blank" rel="noopener">
+          <img src="https://i.scdn.co/image/ab67616d0000e1a3278334fc2565981292473674" alt="Upside Down EP cover">
+          <span class="release-title">Upside Down</span>
+          <span class="release-year">2010</span>
+        </a>
+        <a class="release-item" href="https://open.spotify.com/album/6bW4a95Qy33s2yGRms43ME" target="_blank" rel="noopener">
+          <img src="https://i.scdn.co/image/ab67616d0000e1a34c43d08185f5464bf43fb37f" alt="Sweet Hearts EP cover">
+          <span class="release-title">Sweet Hearts</span>
+          <span class="release-year">2012</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="release-group">
+      <span class="sub-eyebrow">SINGLES</span>
+      <div class="release-grid">
+        <a class="release-item" href="https://open.spotify.com/album/2evGMyAmW5z1OgK0Ky5Z8M" target="_blank" rel="noopener">
+          <img src="https://i.scdn.co/image/ab67616d0000e1a374cd067ba6bf3d5021dd96e9" alt="My Dream single cover">
+          <span class="release-title">My Dream</span>
+          <span class="release-year">2014</span>
+        </a>
+        <a class="release-item" href="https://open.spotify.com/album/7523126R4sJgjjZj7n4Jm9" target="_blank" rel="noopener">
+          <img src="https://i.scdn.co/image/ab67616d0000e1a3da61df3e4fd528bebefab34a" alt="Be on Time / Never Gone single cover">
+          <span class="release-title">Be on Time / Never Gone</span>
+          <span class="release-year">2014</span>
+        </a>
+        <a class="release-item" href="https://open.spotify.com/album/24AixP7ydEn7rwFO0z4rh3" target="_blank" rel="noopener">
+          <img src="https://i.scdn.co/image/ab67616d0000e1a314f3bf78866913feb882ccd5" alt="Midnight Shift single cover">
+          <span class="release-title">Midnight Shift</span>
+          <span class="release-year">2017</span>
+        </a>
+        <a class="release-item" href="https://open.spotify.com/album/0m9KmGHAgDx4o3BB7AMuT0" target="_blank" rel="noopener">
+          <img src="https://i.scdn.co/image/ab67616d0000e1a35073bb57dd61131091063c6a" alt="Somethin' Stupid single cover">
+          <span class="release-title">Somethin' Stupid</span>
+          <span class="release-year">2018</span>
+        </a>
+        <a class="release-item" href="https://open.spotify.com/album/4TqT66Is2QCJLZWWlI4UqX" target="_blank" rel="noopener">
+          <img src="https://i.scdn.co/image/ab67616d0000e1a309769a9d15529000faa08bf5" alt="Off the Hook single cover">
+          <span class="release-title">Off the Hook</span>
+          <span class="release-year">2021</span>
+        </a>
+        <a class="release-item" href="https://open.spotify.com/album/0oi5t1KMYa6830Vl3QBku8" target="_blank" rel="noopener">
+          <img src="https://i.scdn.co/image/ab67616d0000e1a357b590443b48dc5cad51a8bd" alt="Believe single cover">
+          <span class="release-title">Believe</span>
+          <span class="release-year">2023</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
