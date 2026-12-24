@@ -4,193 +4,270 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Charlie Wadhams</title>
-<meta name="description" content="Charlie Wadhams — songwriter and musician. Music, bio, and contact.">
+<meta name="description" content="Charlie Wadhams — songwriter and musician in Los Angeles, CA. Upcoming shows, photos, and video.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Work+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;500;600;700&display=swap">
 <style>
   :root{
-    --bg:#FFFFFF;
-    --ink:#161513;
-    --ink-soft:#5B584F;
-    --line:#E4E1D8;
-    --paper:#FAF9F5;
+    --red:#C21F26;
+    --ink:#0B0B0B;
+    --paper:#F5F1E8;
+    --line:rgba(0,0,0,0.18);
   }
   *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
   body{
     margin:0;
-    background:var(--bg);
+    background:var(--red);
     color:var(--ink);
     font-family:"Work Sans", ui-sans-serif, system-ui, sans-serif;
-    line-height:1.6;
+    line-height:1.5;
     -webkit-font-smoothing:antialiased;
   }
-  ::selection{ background:var(--ink); color:var(--bg); }
+  ::selection{ background:var(--ink); color:var(--paper); }
+  a{ color:inherit; }
 
-  .wrap{ max-width:1080px; margin:0 auto; padding:0 1.6rem; }
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 1.6rem; }
 
-  header.masthead{
-    padding:1.6rem 0;
+  /* NAV */
+  header.nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--red);
+    border-bottom:3px solid var(--ink);
+  }
+  .nav-row{
     display:flex;
-    justify-content:center;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    padding:1rem 1.6rem;
+    max-width:1100px;
+    margin:0 auto;
   }
-  .signature{
-    font-family:"Caveat", cursive;
-    font-weight:600;
-    font-size:3rem;
+  .wordmark{
+    font-family:"Archivo Black", sans-serif;
+    font-size:1.3rem;
     letter-spacing:0.01em;
+    color:var(--paper);
+    text-decoration:none;
+    white-space:nowrap;
   }
+  nav.links{
+    display:flex;
+    gap:1.6rem;
+    flex-wrap:wrap;
+  }
+  nav.links a{
+    font-family:"Archivo Black", sans-serif;
+    font-size:0.95rem;
+    letter-spacing:0.04em;
+    color:var(--paper);
+    text-decoration:none;
+    padding:0.3rem 0;
+    border-bottom:3px solid transparent;
+  }
+  nav.links a:hover{ border-bottom-color:var(--paper); }
 
+  /* HERO */
   .hero{
     width:100%;
     aspect-ratio:16/9;
     overflow:hidden;
+    border-bottom:3px solid var(--ink);
     background:#000;
   }
   .hero img{
     width:100%; height:100%;
     object-fit:cover;
     display:block;
+    filter:grayscale(100%) contrast(1.08);
   }
 
-  section{ padding:3.6rem 0; }
-  .eyebrow{
-    font-family:"Work Sans", sans-serif;
-    font-size:0.78rem;
-    letter-spacing:0.22em;
-    text-transform:uppercase;
-    color:var(--ink-soft);
-    display:block;
-    margin-bottom:1.6rem;
+  /* SECTIONS */
+  section{
+    padding:4.2rem 0;
+    border-bottom:3px solid var(--ink);
+  }
+  section:last-of-type{ border-bottom:none; }
+
+  h2.section-title{
+    font-family:"Archivo Black", sans-serif;
+    font-size:clamp(2.4rem, 7vw, 4.6rem);
+    line-height:0.95;
+    margin:0 0 2.2rem;
+    color:var(--paper);
+    -webkit-text-stroke:2px var(--ink);
+    text-shadow: 3px 3px 0 var(--ink);
+  }
+
+  /* UPCOMING SHOWS */
+  .shows-empty{
+    background:var(--paper);
+    border:3px solid var(--ink);
+    padding:2.2rem 1.8rem;
     text-align:center;
+    font-family:"Archivo Black", sans-serif;
+    font-size:1.05rem;
+    letter-spacing:0.02em;
+  }
+  .show-list{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .show-row{
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:center;
+    gap:1rem;
+    background:var(--paper);
+    border:3px solid var(--ink);
+    padding:1.2rem 1.6rem;
+    margin-bottom:1rem;
+  }
+  .show-date{
+    font-family:"Archivo Black", sans-serif;
+    font-size:0.85rem;
+    letter-spacing:0.05em;
+    color:var(--red);
+    margin-bottom:0.3rem;
+  }
+  .show-place{ font-weight:700; }
+  .show-venue{ color:#3a3a3a; }
+  .show-tix{
+    font-family:"Archivo Black", sans-serif;
+    font-size:0.85rem;
+    letter-spacing:0.04em;
+    background:var(--ink);
+    color:var(--paper);
+    padding:0.7rem 1.1rem;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .show-tix:hover{ background:var(--red); color:var(--paper); }
+
+  /* ABOUT */
+  .bio-line{
+    font-family:"Archivo Black", sans-serif;
+    font-size:clamp(1.3rem, 3.4vw, 2rem);
+    line-height:1.25;
+    color:var(--paper);
+    max-width:18ch;
+    margin:0 0 3rem;
   }
 
-  .triptych{
-    display:grid;
-    grid-template-columns:1fr 1.3fr 1fr;
-    gap:0.6rem;
-    margin-bottom:2.6rem;
+  .sub-eyebrow{
+    font-family:"Archivo Black", sans-serif;
+    font-size:0.85rem;
+    letter-spacing:0.15em;
+    color:var(--paper);
+    margin:0 0 1rem;
   }
-  .triptych img{
+
+  .photo-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:0.6rem;
+    margin-bottom:3rem;
+  }
+  .photo-grid img{
     width:100%; height:100%;
     object-fit:cover;
     display:block;
     aspect-ratio:4/5;
+    border:3px solid var(--ink);
+    filter:grayscale(100%) contrast(1.1);
   }
   @media (max-width:700px){
-    .triptych{ grid-template-columns:1fr 1fr; }
-    .triptych img:nth-child(3){ grid-column:span 2; aspect-ratio:16/9; }
+    .photo-grid{ grid-template-columns:1fr 1fr; }
   }
-
-  .bio-text{
-    max-width:62ch;
-    margin:0 auto;
-    font-family:"Source Serif 4", Georgia, serif;
-    font-size:1.12rem;
-    color:#2A2823;
-  }
-  .bio-text p{ margin:0 0 1.2rem; }
-  .bio-text a{ color:var(--ink); }
 
   .video-wrap{
     max-width:860px;
-    margin:3.2rem auto 0;
     aspect-ratio:16/9;
     background:#000;
+    border:3px solid var(--ink);
   }
   .video-wrap iframe{ width:100%; height:100%; display:block; border:0; }
 
-  .portraits{
-    background:var(--paper);
-    border-top:1px solid var(--line);
-    border-bottom:1px solid var(--line);
-  }
-  .portrait-grid{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:0.8rem;
-  }
-  .portrait-grid img{
-    width:100%; height:100%;
-    object-fit:cover;
-    display:block;
-    aspect-ratio:3/4;
-  }
-  @media (max-width:700px){
-    .portrait-grid{ grid-template-columns:1fr; }
-    .portrait-grid img{ aspect-ratio:4/5; }
-  }
-
-  .contact{ text-align:center; }
-  .contact h2{
-    font-family:"Source Serif 4", Georgia, serif;
-    font-weight:500;
-    font-size:1.9rem;
-    margin:0 0 1.4rem;
-  }
-  .contact p{ margin:0 0 0.6rem; font-size:1.05rem; }
-  .contact a{ color:var(--ink); text-decoration-color:var(--ink-soft); }
-  .contact a:hover{ text-decoration-color:var(--ink); }
-
+  /* FOOTER / LINKS */
   footer{
-    padding:2rem 0 2.6rem;
+    padding:3rem 0;
     text-align:center;
-    font-size:0.82rem;
-    color:var(--ink-soft);
+  }
+  footer .sub-eyebrow{ text-align:center; }
+  footer h3{
+    font-family:"Archivo Black", sans-serif;
+    font-weight:400;
+    font-size:1.6rem;
+    margin:0 0 1rem;
+    color:var(--paper);
+  }
+  footer h3 a{ text-decoration:underline; text-decoration-color:var(--ink); text-underline-offset:4px; }
+  footer p{ margin:0 0 0.5rem; color:var(--paper); font-size:1.02rem; }
+  footer p a{ text-decoration:underline; text-decoration-color:var(--ink); }
+  footer .copyright{
+    margin-top:2rem;
+    font-size:0.8rem;
+    color:rgba(245,241,232,0.7);
   }
 </style>
 </head>
 <body>
 
-<header class="masthead">
-  <span class="signature">Charlie Wadhams</span>
+<header class="nav">
+  <div class="nav-row">
+    <a class="wordmark" href="#top">CHARLIE WADHAMS</a>
+    <nav class="links">
+      <a href="#shows">UPCOMING SHOWS</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+  </div>
 </header>
 
-<div class="hero">
+<div id="top" class="hero">
   <img src="images/hero.jpg" alt="Charlie Wadhams performing with his band in a living room session">
 </div>
 
-<section id="bio">
+<section id="shows">
   <div class="wrap">
-    <span class="eyebrow">Bio</span>
+    <h2 class="section-title">UPCOMING<br>SHOWS</h2>
+    <div class="shows-empty">
+      NO UPCOMING SHOWS AT THIS TIME &mdash; CHECK BACK SOON
+    </div>
+  </div>
+</section>
 
-    <div class="triptych">
+<section id="about">
+  <div class="wrap">
+    <h2 class="section-title">ABOUT</h2>
+
+    <p class="bio-line">Charlie Wadhams lives and writes songs in Los Angeles, CA.</p>
+
+    <span class="sub-eyebrow">PHOTOS</span>
+    <div class="photo-grid">
       <img src="images/triptych1.jpg" alt="Charlie Wadhams performing live on stage with his band">
       <img src="images/triptych2.jpg" alt="Charlie Wadhams singing into a microphone under stage lights">
       <img src="images/triptych3.jpg" alt="Charlie Wadhams performing live with his band under blue stage lights">
+      <img src="images/portrait1.jpg" alt="Black and white portrait of Charlie Wadhams holding a guitar">
+      <img src="images/portrait2.jpg" alt="Portrait of Charlie Wadhams seated, holding a mug">
+      <img src="images/portrait3.jpg" alt="Black and white portrait of Charlie Wadhams smiling, wearing sunglasses">
     </div>
 
-    <div class="bio-text">
-      <p>In the early 2000&rsquo;s Charlie fronted a band called Rex Aquarium. They made a couple records, toured the U.S., and then broke up for all the usual reasons. Around 2006, he went solo and made an album with film score composer Michael Andrews (<em>Donnie Darko</em> and <em>Me You and Everyone Else We Know</em>). While making the record Michael suggested that Charlie write songs for a movie he was working on called <em>Walk Hard: The Dewey Cox Story</em>. Two of Charlie&rsquo;s songs made it in the film &ndash; &ldquo;Let&rsquo;s Duet&rdquo; and &ldquo;Guilty As Charged&rdquo;.</p>
-      <p>In the next few years he released two EPs under his name and an EP with Priscilla Ahn under the band name Sweet Hearts. He&rsquo;s also had songs placed in the movies <em>Bad Teacher</em>, <em>Cyrus</em>, and the t.v. show <em>Men In Trees</em>. He has played shows with Daniel Johnston, Jonathan Richman, and toured opening for Bird and the Bee, as well as David Lindley.</p>
-      <p>On May 6th 2014, he released <em>Out at the Bar</em>. It was recorded, produced and mixed by Gus Seyffert (Black Keys, Norah Jones, Beck, Michael Kiwanuka). His latest album entitled <em>Undying Light</em> was released in August of 2016. Read a review of the album here: <a href="http://buzzbands.la/2016/08/04/video-charlie-wadhams-undying-light/" target="_blank" rel="noopener">buzzbands.la</a></p>
-    </div>
-
+    <span class="sub-eyebrow">WATCH</span>
     <div class="video-wrap">
       <iframe src="https://www.youtube.com/embed/GE3Y1mfOlQE" title="Charlie Wadhams — Undying Light | Sofar Los Angeles" allowfullscreen loading="lazy"></iframe>
     </div>
   </div>
 </section>
 
-<section class="portraits">
-  <div class="wrap">
-    <div class="portrait-grid">
-      <img src="images/portrait1.jpg" alt="Black and white portrait of Charlie Wadhams holding a guitar">
-      <img src="images/portrait2.jpg" alt="Portrait of Charlie Wadhams seated, holding a mug">
-      <img src="images/portrait3.jpg" alt="Black and white portrait of Charlie Wadhams smiling, wearing sunglasses">
-    </div>
-  </div>
-</section>
-
-<section class="contact">
-  <div class="wrap">
-    <span class="eyebrow">Contact</span>
-    <h2>Find me on <a href="https://open.spotify.com/artist/6ABeaq3bLzyJBOSJRHWMwB" target="_blank" rel="noopener">Spotify</a></h2>
-    <p>Email: <a href="mailto:abumsdog@hotmail.com">abumsdog@hotmail.com</a></p>
-  </div>
-</section>
-
 <footer>
-  &copy; Charlie Wadhams
+  <span class="sub-eyebrow">LISTEN</span>
+  <h3><a href="https://open.spotify.com/artist/6ABeaq3bLzyJBOSJRHWMwB" target="_blank" rel="noopener">Spotify</a></h3>
+  <p>Email: <a href="mailto:abumsdog@hotmail.com">abumsdog@hotmail.com</a></p>
+  <div class="copyright">&copy; Charlie Wadhams</div>
 </footer>
 
 </body>
